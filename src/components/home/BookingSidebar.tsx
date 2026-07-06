@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -34,6 +34,7 @@ function getNightlyRate(nights: number): number {
 }
 
 export default function BookingSidebar() {
+  const router = useRouter();
   const [checkIn, setCheckIn] = useState<Date | null>(null);
   const [checkOut, setCheckOut] = useState<Date | null>(null);
   const [guests, setGuests] = useState(4);
@@ -62,7 +63,9 @@ export default function BookingSidebar() {
       return;
     }
 
-    // In future: navigate to /booking with dates as query params
+    router.push(
+      `/booking?checkIn=${encodeURIComponent(checkIn.toISOString())}&checkOut=${encodeURIComponent(checkOut.toISOString())}&guests=${guests}`
+    );
   };
 
   // shared datepicker props (NO minDate here)

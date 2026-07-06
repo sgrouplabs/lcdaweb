@@ -3,7 +3,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -36,10 +36,22 @@ function getNightlyRate(nights: number): number {
 
 export default function BookingPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const [checkIn, setCheckIn] = useState<Date | null>(null);
-  const [checkOut, setCheckOut] = useState<Date | null>(null);
-  const [guests, setGuests] = useState(4);
+  // Parse pre-filled dates/guests from URL query params
+  const initialCheckIn = searchParams.get('checkIn')
+    ? new Date(searchParams.get('checkIn')!)
+    : null;
+  const initialCheckOut = searchParams.get('checkOut')
+    ? new Date(searchParams.get('checkOut')!)
+    : null;
+  const initialGuests = searchParams.get('guests')
+    ? parseInt(searchParams.get('guests')!, 10)
+    : 4;
+
+  const [checkIn, setCheckIn] = useState<Date | null>(initialCheckIn);
+  const [checkOut, setCheckOut] = useState<Date | null>(initialCheckOut);
+  const [guests, setGuests] = useState(initialGuests);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
